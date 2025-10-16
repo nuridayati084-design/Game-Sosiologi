@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>🌿 Game Sosiologi — Paradigma Ganda</title>
+<style>
+  :root{
+    --green-1: #b9fbc0;
+    --green-2: #7fd69b;
+    --accent: #038c4c;
+    --dark: #033b1e;
+    --gold: #f6c84c;
+  }
+  *{box-sizing:border-box}
+  body{font-family:Poppins, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; margin:0;
+    background: linear-gradient(135deg,var(--green-1),var(--green-2));
+    color:var(--dark); -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+  }
+  header{display:flex;align-items:center;gap:16px;padding:18px 24px;background:rgba(255,255,255,0.35);
+    backdrop-filter: blur(6px); border-bottom-left-radius:20px;border-bottom-right-radius:20px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.08);position:relative;z-index:5;
+  }
+  .logo{width:78px;height:78px;border-radius:10px;flex-shrink:0;box-shadow:0 6px 18px rgba(0,0,0,0.12);background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+  .logo img{width:100%;height:100%;object-fit:contain;display:block}
+  .head-text{line-height:1}
+  h1{margin:0;font-size:1.25rem;color:var(--dark)}
+  p.subtitle{margin:4px 0 0;font-size:0.92rem;opacity:0.95}
+
+  main.container{max-width:980px;margin:28px auto;padding:18px}
+  .hero{background:rgba(255,255,255,0.9);border-radius:14px;padding:22px;box-shadow:0 12px 30px rgba(0,0,0,0.08);
+    transform-style:preserve-3d;transition:transform 0.35s ease;}
+  .hero:hover{transform:translateY(-6px) rotateX(1deg) rotateY(1deg)}
+  .hero .intro{display:flex;gap:18px;align-items:center}
+  .badge{background:var(--gold);padding:6px 10px;border-radius:999px;font-weight:700;color:#3b2a00;display:inline-block}
+  .start-btn{background:var(--accent);color:#fff;border:none;padding:12px 20px;border-radius:10px;font-size:1rem;cursor:pointer;box-shadow:0 8px 20px rgba(3,140,76,0.16);transition:transform 0.18s}
+  .start-btn:hover{transform:scale(1.03)}
+
+  .flex{display:flex;gap:16px;align-items:center}
+  .leaf{position:fixed;width:48px;height:48px;background-image:url('https://upload.wikimedia.org/wikipedia/commons/3/3a/Leaf_icon.svg');
+    background-size:contain;opacity:0.45;pointer-events:none;animation:fall 12s linear infinite}
+  @keyframes fall{0%{transform:translateY(-10%) rotate(0deg)}50%{transform:translateY(50vh) rotate(180deg)}100%{transform:translateY(120vh) rotate(360deg);opacity:0}}
+
+  /* quiz */
+  .quiz{margin-top:20px;display:none}
+  .card{background:#fff;border-radius:12px;padding:16px;box-shadow:0 8px 28px rgba(2,6,23,0.06)}
+  .question{font-weight:700;margin-bottom:8px}
+  .options button{display:block;width:100%;text-align:left;padding:10px;border-radius:8px;border:2px solid #e6f4ea;background:#fff;margin:8px 0;cursor:pointer;transition:all 0.12s}
+  .options button:hover{transform:translateY(-4px);background:#eaffea}
+  .options button.correct{border-color:green;background:#eaffea}
+  .options button.wrong{border-color:#ff8b8b;background:#fff0f0}
+
+  .controls{display:flex;gap:10px;align-items:center;margin-top:12px}
+  .btn-secondary{background:#f1f5f4;border:1px solid #e6f4ea;padding:8px 12px;border-radius:8px;cursor:pointer}
+  .result{margin-top:14px;padding:12px;border-radius:10px;background:linear-gradient(90deg,#f8fff8,#eaffea);font-weight:700;text-align:center;display:none}
+
+  footer{text-align:center;padding:18px 12px;margin-top:28px;color:rgba(3,59,30,0.9)}
+
+  /* responsive */
+  @media (max-width:720px){header{padding:14px} .logo{width:64px;height:64px} .hero{padding:16px}}
+</style>
+</head>
+<body>
+
+<!-- decorative leaves -->
+<div class="leaf" style="left:10%;animation-delay:1s"></div>
+<div class="leaf" style="left:48%;animation-delay:3s"></div>
+<div class="leaf" style="left:78%;animation-delay:5s"></div>
+
+<header>
+  <div class="logo" title="SMAS Islam Terpadu Al-Madaniyah Samuda">
+    <!-- embedded logo -->
+    <img src= alt="Logo Sekolah">
+  </div>
+  <div class="head-text">
+    <h1>Game Sosiologi Kelas X — Paradigma Ganda</h1>
+    <p class="subtitle">oleh <strong>Nur Idayati, S.Sos.</strong> • SMAS Islam Terpadu Al-Madaniyah Samuda</p>
+  </div>
+  <div style="margin-left:auto;display:flex;align-items:center;gap:8px">
+    <span class="badge">Tema: Hijau • Edukatif</span>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero card">
+    <div class="intro">
+      <div style="flex:1">
+        <h2 style="margin:0 0 8px 0">Selamat datang!</h2>
+        <p style="margin:0 0 12px 0; color:#2f5b45">Yuk, uji pemahamanmu tentang <strong>Paradigma Ganda</strong> dalam sosiologi. Materi mudah dipahami dan cocok untuk siswa SMA.</p>
+        <div style="display:flex;gap:10px;align-items:center">
+          <button class="start-btn" id="startBtn">Mulai Game Sekarang 🌱</button>
+          <button class="btn-secondary" id="showChapters">Daftar Bab</button>
+        </div>
+      </div>
+      <div style="width:160px;text-align:center">
+        <!-- a gentle 3D-styled icon using CSS -->
+        <div style="width:120px;height:120px;margin:auto;background:linear-gradient(180deg,#fff,#e6fff2);border-radius:16px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(2,6,23,0.06);transform:translateZ(40px)">
+          <svg width="72" height="72" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L7 6v12l5 4 5-4V6l-5-4z" stroke="#038c4c" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+            <path d="M8 8h8M8 12h8M8 16h5" stroke="#0b3b28" stroke-width="1.1" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div id="chapters" class="card" style="margin-top:14px;display:none">
+      <h3 style="margin:0 0 8px 0">Daftar Bab</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px">
+        <div style="padding:10px;border-radius:10px;background:#f7fff7">Bab 1: Sosiologi & Paradigma Ganda <br><small>✅ Sudah siap</small></div>
+        <div style="padding:10px;border-radius:10px;background:#fff7e6">Bab 2: Sejarah & Tokoh <br><small>—</small></div>
+        <div style="padding:10px;border-radius:10px;background:#fff7e6">Bab 3: Nilai & Norma <br><small>—</small></div>
+        <div style="padding:10px;border-radius:10px;background:#fff7e6">Bab 4: Sosialisasi <br><small>—</small></div>
+        <div style="padding:10px;border-radius:10px;background:#fff7e6">Bab 5: Interaksi Sosial <br><small>—</small></div>
+      </div>
+    </div>
+
+    <!-- quiz area -->
+    <div id="quizArea" class="quiz">
+      <div class="card">
+        <div id="question" class="question"></div>
+        <div id="options" class="options"></div>
+        <div class="controls">
+          <button class="btn-secondary" id="prevBtn">Sebelumnya</button>
+          <button class="start-btn" id="nextBtn">Berikutnya</button>
+          <button class="start-btn" id="submitBtn" style="display:none">Selesai & Nilai</button>
+          <div style="margin-left:auto;font-size:0.95rem;color:#4b6b55" id="progress"></div>
+        </div>
+        <div id="feedback" class="result"></div>
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<footer>© 2025 • SMAS Islam Terpadu Al-Madaniyah Samuda — Pembelajaran Interaktif Sosiologi</footer>
+
+<!-- sounds -->
+<audio id="soundCorrect" src="https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg" preload="auto"></audio>
+<audio id="soundWrong" src="https://actions.google.com/sounds/v1/cartoon/wood_plank_flicks.ogg" preload="auto"></audio>
+<audio id="soundFinish" src="https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg" preload="auto"></audio>
+
+<script>
+/* No logo embedded — please replace the img src with your logo file or data URL */
+const quiz = [
+  { q: "Apa arti paradigma ganda dalam sosiologi?", options:["Dua cara pandang yang berbeda dalam memahami masyarakat","Gabungan biologi dan sosiologi","Fokus pada satu teori besar","Metode statistik modern saja"], correct:0 },
+  { q: "Paradigma positivis menekankan...", options:["Pendekatan ilmiah dan data terukur","Makna subjektif pengalaman sosial","Nilai moral individu","Pendekatan spiritual"], correct:0 },
+  { q: "Paradigma interpretatif lebih fokus pada...", options:["Angka dan persentase","Makna dan pengalaman manusia","Hukum sosial universal","Eksperimen laboratorium"], correct:1 },
+  { q: "Contoh penelitian paradigma kualitatif adalah...", options:["Survei ribuan responden","Wawancara mendalam dengan beberapa orang","Analisis statistik besar","Eksperimen sosial nasional"], correct:1 },
+  { q: "Mixed methods artinya...", options:["Campuran kualitatif dan kuantitatif","Gabungan teori psikologi dan biologi","Penelitian cepat dan sederhana","Analisis angka saja"], correct:0 },
+  { q: "Siapa tokoh yang dikenal dengan pendekatan positivistik?", options:["Emile Durkheim","Max Weber","George Mead","Karl Marx"], correct:0 },
+  { q: "Paradigma interpretatif cocok untuk menjelaskan...", options:["Pengalaman siswa saat belajar daring","Jumlah pengangguran nasional","Pola ekonomi global","Pertumbuhan populasi dunia"], correct:0 },
+  { q: "Tujuan memahami paradigma ganda yaitu...", options:["Memilih metode sesuai masalah sosial yang dikaji","Menolak metode ilmiah","Menyatukan teori ekonomi","Menghindari penelitian lapangan"], correct:0 },
+  { q: "Paradigma kuantitatif berusaha...", options:["Mengukur fenomena sosial secara objektif","Menafsirkan simbol budaya","Menggali makna batin","Menolak data angka"], correct:0 },
+  { q: "Kenapa sosiologi disebut berparadigma ganda?", options:["Karena memakai dua cara memahami realitas sosial: ilmiah & interpretatif","Karena memakai dua cabang matematika","Karena mempelajari dua negara","Karena punya dua teori saja"], correct:0 }
+];
+
+let idx = 0;
+let score = 0;
+const quizArea = document.getElementById('quizArea');
+const questionEl = document.getElementById('question');
+const optionsEl = document.getElementById('options');
+const feedbackEl = document.getElementById('feedback');
+const startBtn = document.getElementById('startBtn');
+const nextBtn = document.getElementById('nextBtn');
+const prevBtn = document.getElementById('prevBtn');
+const submitBtn = document.getElementById('submitBtn');
+const progressEl = document.getElementById('progress');
+const soundCorrect = document.getElementById('soundCorrect');
+const soundWrong = document.getElementById('soundWrong');
+const soundFinish = document.getElementById('soundFinish');
+
+document.getElementById('showChapters').addEventListener('click', function() {
+  var ch = document.getElementById('chapters');
+  ch.style.display = ch.style.display === 'none' ? 'block' : 'none';
+});
+
+startBtn.addEventListener('click', function() {
+  startBtn.style.display = 'none';
+  quizArea.style.display = 'block';
+  loadQuestion();
+});
+
+function loadQuestion() {
+  var item = quiz[idx];
+  questionEl.textContent = 'Soal ' + (idx+1) + ': ' + item.q;
+  optionsEl.innerHTML = '';
+  item.options.forEach(function(opt,i){
+    var b = document.createElement('button');
+    b.textContent = String.fromCharCode(65+i)+'. '+opt;
+    b.dataset.i = i;
+    b.addEventListener('click', function(){ selectAnswer(i,b); });
+    optionsEl.appendChild(b);
+  });
+  progressEl.textContent = (idx+1) + ' / ' + quiz.length;
+  prevBtn.style.display = idx===0 ? 'none' : 'inline-block';
+  nextBtn.style.display = idx===quiz.length-1 ? 'none' : 'inline-block';
+  submitBtn.style.display = idx===quiz.length-1 ? 'inline-block' : 'none';
+  feedbackEl.style.display = 'none';
+}
+
+function selectAnswer(i, btn) {
+  var item = quiz[idx];
+  var buttons = optionsEl.querySelectorAll('button');
+  buttons.forEach(function(b){ b.disabled = true; });
+  if (i === item.correct) {
+    btn.classList.add('correct');
+    score++;
+    feedbackEl.textContent = '✅ Benar! Mantap!';
+    try { soundCorrect.currentTime = 0; soundCorrect.play(); } catch(e){}
+  } else {
+    btn.classList.add('wrong');
+    // highlight correct
+    buttons[item.correct].classList.add('correct');
+    feedbackEl.textContent = '❌ Salah — coba lagi ya!';
+    try { soundWrong.currentTime = 0; soundWrong.play(); } catch(e){}
+  }
+  feedbackEl.style.display = 'block';
+}
+
+nextBtn.addEventListener('click', function(){ idx++; loadQuestion(); });
+prevBtn.addEventListener('click', function(){ if (idx>0) idx--; loadQuestion(); });
+submitBtn.addEventListener('click', function(){
+  try { soundFinish.play(); } catch(e){}
+  optionsEl.innerHTML = '';
+  questionEl.innerHTML = '<strong>Kuis selesai!</strong>';
+  feedbackEl.style.display = 'block';
+  var percent = Math.round(score/quiz.length*100);
+  feedbackEl.innerHTML = '<div style="font-size:1.1rem">Kamu menjawab benar ' + score + ' dari ' + quiz.length + ' soal (' + percent + '%).</div>' +
+    '<div style="margin-top:8px">' + (percent>=80 ? '🌟 Hebat! Kamu paham paradigma ganda.' : percent>=50 ? '😊 Bagus! Tingkatkan lagi ya.' : '💡 Terus belajar, kamu pasti bisa!') + '</div>' +
+    '<div style="margin-top:10px"><button class="start-btn" onclick="location.reload()">Main Lagi</button></div>';
+  progressEl.textContent = '';
+});
+
+</script>
+</body>
+</html>
